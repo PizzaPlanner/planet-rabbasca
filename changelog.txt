@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.24.4
+Date: 2026-11-21
+  Bugfixes:
+    - Fixed that warp uplinks could not be placed on space platforms that were created when rabbasca was not part of the save
+---------------------------------------------------------------------------------------------------
 Version: 0.24.3
 Date: 2026-11-11
   Bugfixes:
