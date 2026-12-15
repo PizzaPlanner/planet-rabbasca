@@ -1,4 +1,13 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.24.5
+Date: 2026-12-15
+  Changes:
+    - EARS variants are created earlier, so they can inherit modded properties added in final-fixes (i.e. Rigor). This might break properties added in data-updates. 
+  Bugfixes:
+    - Fixed a case where ears variants of modded labs would not inherit the list of science packs from the original
+    - Fixed issues with EARS variant names in russian locale (Thanks GreenTech-Solutions)
+    - Fixed EARS variant icons not inheriting source icon's tint (Thanks GreenTech-Solutions)
+---------------------------------------------------------------------------------------------------
 Version: 0.24.4
 Date: 2026-11-21
   Bugfixes:
