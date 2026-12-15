@@ -36,7 +36,6 @@ end
 local biochamber = data.raw["assembling-machine"]["biochamber"]
 biochamber.energy_source.burnt_inventory_size = biochamber.energy_source.burnt_inventory_size or 1
 
-require("scripts.create-ears-variants")
 require("scripts.warp.pylon-radar-dummies-final-fixes")
 
 require("__planet-rabbasca__.compatibility.renai-final-fixes")
