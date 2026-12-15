@@ -305,6 +305,7 @@ function Rabbasca.create_ears_variant(thing, tech, extra_cost)
     local new_thing = create_infused_thing_with_effect(thing, extra_cost)
     if new_thing and data.raw["technology"][tech] then
         local unlocks = data.raw["technology"][tech].effects
+        assert(unlocks, "Another mod messed with this technology: '"..tech.."'")
         table.insert(unlocks,       
         {
             type = "unlock-recipe",
