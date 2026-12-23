@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.24.7
+Date: 2026-12-23
+  Changes:
+    - EARS variants now inherit more properties from their originals, reducing potential for discrepancies
+---------------------------------------------------------------------------------------------------
 Version: 0.24.6
 Date: 2026-12-23
   Bugfixes:

@@ -61,7 +61,6 @@ for _, thing in pairs(data.raw["lab"]) do
   local lab = create_variant_by_threshold(thing, { tech = 2, cost = 2 }, { tech = 3, cost = 3 }, nil)
   if lab then
     data.raw["lab"][lab].science_pack_drain_rate_percent = math.max(1, (data.raw["lab"][lab].science_pack_drain_rate_percent or 100) * 0.85)
-    data.raw["lab"][lab].inputs = data.raw["lab"][thing.name].inputs -- same ref in case inputs get modified later
   end
 end
 for _, thing in pairs(data.raw["beacon"]) do
