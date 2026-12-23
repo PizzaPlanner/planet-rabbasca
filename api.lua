@@ -240,7 +240,6 @@ end
 local function create_infused_thing_with_effect(original, extra_cost)
     if original.no_ears_upgrade or original.hidden then return nil end 
     local item = data.raw["item"][original.name]
-    -- TODO: should no subgroup be supported? 
     if (not item) or item.hidden or not item.subgroup then return nil end
     local new = create_ears_entity(original)
     if not new then return end
@@ -263,10 +262,12 @@ local function create_infused_thing_with_effect(original, extra_cost)
     new_item.subgroup = (new_item.subgroup or "unknown") .. "-with-ears-core"
     new_item.factoriopedia_alternative = original.name
 
-
     if not data.raw["item-subgroup"][new_item.subgroup] then
+        if not data.raw["item-subgroup"][item.subgroup] then
+            log(item.name.." uses non-existing subgroup "..item.subgroup..". Creating "..new_item.subgroup.." from scratch...")
+        end
         data:extend { util.merge {
-            table.deepcopy(data.raw["item-subgroup"][item.subgroup]),
+            table.deepcopy(data.raw["item-subgroup"][item.subgroup] or { type = "item-subgroup", order = "zz" }),
             { 
                 name = new_item.subgroup,
                 group = data.raw["item-group"]["rabbasca-extensions"] and "rabbasca-extensions" or nil 
